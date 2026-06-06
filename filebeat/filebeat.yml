@@ -1,0 +1,22 @@
+filebeat.inputs:
+  - type: filestream
+    id: nginx-access
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+
+processors:
+  - add_fields:
+      target: ''
+      fields:
+        source_type: nginx-access
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "nginx-filebeat-%{+yyyy.MM.dd}"
+
+setup.template.name: "nginx-filebeat"
+setup.template.pattern: "nginx-filebeat-*"
+setup.ilm.enabled: false
+
+logging.level: info
